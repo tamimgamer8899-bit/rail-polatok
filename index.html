@@ -81,7 +81,7 @@ const $=id=>document.getElementById(id),c=$('c');let g=c.getContext('2d');
 g.scale(2,2);
 let boardT=0,J=.7,tapAt=0,scare=0,paused=false,chase=0,on=false,lane,x,jump,slide,objs,mango,dist,speed,last,gap,shield,magnet,safe,face=null,best=[];
 try{best=JSON.parse(localStorage.getItem(KT))||[]}catch(e){}
-function fit(){const s=Math.min(innerWidth/360,innerHeight/640);c.style.width=360*s+'px';c.style.height=640*s+'px'}
+function fit(){const s=Math.min(innerWidth/360,innerHeight/640);c.style.width=360*s+'px';c.style.height=Math.min(innerHeight,640*s*1.25)+'px'}
 addEventListener('resize',fit);fit();
 function list(){$('top').replaceChildren(...best.map(b=>{const l=document.createElement('li');l.textContent=b.n+' — '+b.s;return l}))}
 list();
@@ -142,7 +142,7 @@ lobby();
 let sure=false;
 $('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='নিশ্চিত? আবার চাপ দিন';setTimeout(()=>{sure=false;$('wipe').textContent='সব রেকর্ড মুছুন'},3000);return}
 sure=false;$('wipe').textContent='সব রেকর্ড মুছুন';save.log=[];best=[];try{localStorage.removeItem(KT)}catch(e){}keep();list();lobby()};
-$('go').onclick=()=>{got={moon:0,umb:0,mag:0,board:0,d:0};lane=x=0;boardT=scare=chase=jump=slide=mango=dist=shield=magnet=safe=0;gap=10;objs=[];level=+$('lv').value;speed=17+level*2;intro=1.6;on=true;roof=0;intr=5;bgm.pause();play(cry);$('menu').style.display='none';$('pb').hidden=false;paused=false;last=performance.now();hush();if(save.c===17)setTimeout(()=>on&&play(voice),5000);raf=requestAnimationFrame(loop)};
+$('go').onclick=()=>{got={moon:0,umb:0,mag:0,board:0,d:0};lane=x=0;boardT=scare=chase=jump=slide=mango=dist=shield=magnet=safe=0;gap=10;objs=[];level=+$('lv').value;speed=17+level*2;intro=1.6;on=true;try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}roof=0;intr=5;bgm.pause();play(cry);$('menu').style.display='none';$('pb').hidden=false;paused=false;last=performance.now();hush();if(save.c===17)setTimeout(()=>on&&play(voice),5000);raf=requestAnimationFrame(loop)};
 function ride(){if(!on||paused||boardT>0||!save.stock)return;save.stock--;got.board++;boardT=10;keep()}
 function act(a){if(!on)return;
 if(a==='b')ride();
@@ -231,10 +231,10 @@ const sky=g.createLinearGradient(0,0,0,200);sky.addColorStop(0,'#3f7fd0');sky.ad
 g.save();g.translate(-x*22,0);
 for(let i=0;i<12;i++){const bx=-40+i*38,bh=35+(i*37)%60;rect(['#7a6a9a','#9a7a8a','#5f7f9f'][i%3],bx,200-bh,32,bh);for(let y=206-bh;y<192;y+=14)for(const d of[6,19])rect('#ffe9b0',bx+d,y,6,7)}
 const turf=g.createLinearGradient(0,200,0,640);turf.addColorStop(0,'#7fbf6a');turf.addColorStop(1,'#2f6b35');rect(turf,-40,200,440,440);
-poly('#6f665d',[[px(-2.1,500),py(500)],[px(2.1,500),py(500)],[px(2.1,-2),py(-2)],[px(-2.1,-2),py(-2)]]);
-for(let l=-1;l<=1;l++){const q=(col,w)=>poly(col,[[px(l-w,500),py(500)],[px(l+w,500),py(500)],[px(l+w,-2),py(-2)],[px(l-w,-2),py(-2)]]);q('#968c80',.5);q('#80766c',.48);for(let i=0;i<70;i++){const z=((i*7.3-dist)%40+40)%40;rect(i%2?'#b3a89c':'#5f574f',px(l+((i*37)%90-45)/100,z),py(z),5*sc(z),4*sc(z))}
+poly('#6f665d',[[px(-2.1,500),py(500)],[px(2.1,500),py(500)],[px(2.1,-2),py(-4.5)],[px(-2.1,-2),py(-4.5)]]);
+for(let l=-1;l<=1;l++){const q=(col,w)=>poly(col,[[px(l-w,500),py(500)],[px(l+w,500),py(500)],[px(l+w,-2),py(-4.5)],[px(l-w,-2),py(-4.5)]]);q('#968c80',.5);q('#80766c',.48);for(let i=0;i<70;i++){const z=((i*7.3-dist)%40+40)%40;rect(i%2?'#b3a89c':'#5f574f',px(l+((i*37)%90-45)/100,z),py(z),5*sc(z),4*sc(z))}
 for(let z=90-(dist%2);z>-2;z-=2)rect('#4e3929',px(l,z)-69*sc(z),py(z),138*sc(z),24*sc(z));
-for(const d of[-.32,.32])for(const[col,w]of[['#3d4449',.07],['#b8c2c6',.032]])poly(col,[[px(l+d-w,500),py(500)],[px(l+d+w,500),py(500)],[px(l+d+w,-2),py(-2)],[px(l+d-w,-2),py(-2)]])}
+for(const d of[-.32,.32])for(const[col,w]of[['#3d4449',.07],['#b8c2c6',.032]])poly(col,[[px(l+d-w,500),py(500)],[px(l+d+w,500),py(500)],[px(l+d+w,-4.5),py(-4.5)],[px(l+d-w,-4.5),py(-4.5)]])}
 for(let z=56-(dist%8);z>0;z-=8)for(const d of[-2.45,2.45]){const t=sc(z),a=px(d,z),b=py(z);rect('#6b4a2b',a-5*t,b-90*t,10*t,90*t);dot('#1d5c31',a,b-105*t,40*t);dot('#2f8a45',a-10*t,b-118*t,26*t)}
 [...objs].sort((a,b)=>b.z-a.z).forEach(o=>{if(o.z>=0||o.t==='train')thing(o)});
 const h=jump>0?Math.sin(jump/J*Math.PI)*(J>1?190:90):0,a=180+x*145,low=slide>0,lift=roof,step=jump>0||low?0:Math.sin(dist*2)*9;
@@ -245,7 +245,7 @@ if(!noMan&&!crashing&&save.c===17&&lionBack.complete){const H=low?95:175,W=170*l
 g.restore();
 if(shield){g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(a,488-h-lift,75,0,7);g.stroke()}
 if(scare>0){g.fillStyle='#b00';g.font='bold 30px sans-serif';g.fillText('ওরে বাবা!',a-60,420);g.font='bold 18px sans-serif';g.fillText('তুই দাঁড়া একবার!',190,470)}
-if((chase>0||intr>0)&&!crashing){const cx=180+x*145+68*Math.tanh((.3-x)*6),cy=622;cop(cx,cy,1.05,dist*1.6+2);shots(cx,cy,chase>0?30-chase:5-intr)}
+if((chase>0||intr>0)&&!crashing){const cx=180+x*145+42*Math.tanh((.3-x)*6),cy=628;cop(cx,cy,1.05,dist*1.6+2);shots(cx,cy,chase>0?30-chase:5-intr)}
 g.restore();if(Math.floor(Date.now()/600000)%2){rect('#06103a80',0,0,360,640);dot('#fdf6d0',290,70,30);dot('#1c2a55',278,62,26);for(let i=0;i<25;i++)dot('#fff',(i*97)%360,(i*53)%150+60,1.4)}
 rect('#ffffffcc',6,8,348,78);{const q=moonData();g.fillStyle='#000';g.font='bold 16px sans-serif';g.fillText('🌙 '+q.n+'/5 (আর '+(5-q.n)+'টি) • লেভেল '+q.lv+'/30',12,78);if(msgT>0){rect('#000c',20,110,320,44);g.fillStyle='#ffd700';g.fillText('আপনার ৫টি চাঁদ কমপ্লিট! নতুন শুরু',42,138)}}
 g.fillStyle='#000';g.font='bold 18px sans-serif';g.fillText((magnet>0?'🧲 '+Math.ceil(magnet)+' সে.   ':'')+(boardT>0?'বোর্ড '+Math.ceil(boardT)+' সে.':save.stock?'বোর্ড আছে '+save.stock+'টি':''),12,56);
@@ -419,9 +419,9 @@ async function social(F, db, user) {
   box.append(el('button', '✖ বন্ধ করুন', async () => { box.hidden = true; }), info, find, search, inbox, friends, top, note, out);
   document.body.append(box);
   const open = el('button', '👤 প্রোফাইল, বন্ধু ও র‍্যাংক', async () => { msg(''); show(); box.hidden = false; });
-  $('p0').append(open);
+  $('go').before(open);
   const old = window.record;
-  window.record = function () { const s = Math.floor(score()); old(); p.xp += s; p.sp += Math.floor(s / 100); save_().catch(console.warn); };
+  window.record = function () { const s = Math.floor(score()); const res = old(); p.xp += s; p.sp += Math.floor(s / 100); save_().catch(console.warn); return res; };
   await save_();
 }
 if (firebaseConfig.apiKey) {
@@ -459,7 +459,7 @@ if (firebaseConfig.apiKey) {
       }
     } catch (e) { console.warn(e); return; }
     push();
-    social(F, db, user).catch(e => console.warn('social', e));
+    social(F, db, user).catch(e => { const b = document.createElement('button'); b.textContent = '👤 প্রোফাইল ও লিডারবোর্ড চালু হয়নি'; b.onclick = () => b.textContent = 'Firebase Rules Publish করে রিফ্রেশ করুন (' + (e.code || e.message) + ')'; $('go').before(b); });
     setInterval(push, 10000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) push(); });
   });
